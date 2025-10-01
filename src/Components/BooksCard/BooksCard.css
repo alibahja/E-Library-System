@@ -1,0 +1,132 @@
+.bcard-section {
+  position: relative;
+  margin: 60px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.slider-container {
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.4s ease;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.slider li {
+  list-style: none;
+  flex: 0 0 calc(25% - 20px);
+  min-width: 200px;
+}
+
+.book-card {
+  background: #f9f9ff;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.book-cover {
+  width: 120px;
+  height: 160px;
+  margin-bottom: 12px;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.book-info {
+  text-align: center;
+}
+
+.book-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e1e5f;
+  margin-bottom: 6px;
+  height: 42px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+}
+
+.book-author {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.book-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  gap: 4px;
+}
+
+.star.full { color: #ffd700; }
+.star.empty { color: #ddd; }
+
+.rating-text {
+  font-size: 12px;
+  color: #666;
+}
+
+.book-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #212ea0;
+}
+
+/* Slider buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.next-btn { right: 0; }
+.back-btn { left: 0; }
+
+.slider-btn img { width: 24px; height: 24px; }
+
+/* Responsive */
+@media(max-width: 1024px) { .slider li { flex: 0 0 calc(33.333% - 20px); } }
+@media(max-width: 768px) { .slider li { flex: 0 0 calc(50% - 20px); } }
+@media(max-width: 480px) { .slider li { flex: 0 0 calc(100% - 20px); } }
+
+.loading, .error, .no-books {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #666;
+}
+.error { color: #d32f2f; }

@@ -1,0 +1,245 @@
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 120px;
+  }
+  
+  .auth-info-section {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 40%;
+    height: 386px;
+    display: flex;              /* This was missing */
+    flex-direction: column;     /* This was missing */
+    justify-content: center;    /* Now works correctly */
+    align-items: center;        /* Now works correctly */
+    text-align: center;
+  }
+  
+  .auth-info-section h2 {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 15px;        /* Added for better spacing */
+  }
+  
+  .auth-info-section p {
+    color: #7f8c8d;
+    line-height: 1.5;
+    max-width: 80%;             /* Prevent text from stretching too wide */
+  }
+  
+  .divider {
+    height: 1px;
+    background: #e0e0e0;
+    margin: 20px 0;
+    position: relative;
+    width: 100%;                /* Ensure divider spans full width */
+  }
+  
+  .divider::before {
+    content: "or";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 10px;
+    color: #7f8c8d;
+  }
+  
+  .google-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+  
+  .google-btn:hover {
+    background: #f5f5f5;
+  }
+  
+  .auth-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 50%;
+  }
+  
+  .login-instruction {
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2c3e50;
+  }
+  
+  .forgot-link {
+    margin-bottom: 8px;
+  }
+  
+  .forgot-link a {
+    color: #3498db;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  
+  .forgot-link a:hover {
+    text-decoration: underline;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  
+  
+  .auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .auth-btn:hover {
+    background: #4a6491;
+  }
+  
+  .redirect-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #7f8c8d;
+    font-size: 14px;
+  }
+  
+  .redirect-text a {
+    color: #3498db;
+    text-decoration: none;
+  }
+  
+  .redirect-text a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .auth-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .auth-info-section,
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      height: auto; /* Remove fixed height on mobile */
+      margin-bottom: 20px;
+    }
+    
+    .auth-info-section {
+      padding: 20px 15px;
+    }
+  }
+  /* Loading spinner styles */
+.auth-btn.loading {
+  position: relative;
+  color: transparent;
+}
+
+.button-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.auth-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Alternative spinner style (if you prefer it inside the button text) */
+.auth-btn.loading-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* If you want the spinner next to the text instead of replacing it */
+.auth-btn.loading-with-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.auth-btn.loading-with-text .button-spinner {
+  position: static;
+  transform: none;
+}
+
+/* Optional: Add a pulsing animation to the entire form during loading */
+.auth-card.loading {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}

@@ -1,0 +1,168 @@
+nav{
+    width: 100%;
+
+    color: #fff;
+    padding: 4px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+.logo{
+    width:100px;
+    height: 100px;
+}
+nav ul li{
+    display: inline-block;
+    list-style: none;
+    margin: 5px 20px;
+    font-size: 16px;
+}
+nav ul{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+.search-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    flex:1;
+    max-width: 500px;
+    margin: 0 20px;
+}
+.search-dropdown {
+    height: 40px;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background: #f3f3f3;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+.search{
+    width: 500px; 
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+}
+
+.search-button {
+    height: 40px;
+    width: 45px;
+    background: #febd69;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 18px;
+}
+
+.search-button:hover {
+    background: #f3a847;
+}
+.dark-nav{
+    background: #212ea0;
+    transition: 0.5s;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;  /* hidden by default */
+    width: 260px;
+    height: 100vh;
+    background: #f5f5f5;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    transition: left 0.3s ease;
+    z-index: 1001;
+    overflow-y: auto;
+}
+.sidebar.open {
+    left: 0;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    float: right;
+}
+.sidebar-section {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.sidebar-section h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #212ea0;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.sidebar-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-section li {
+    font-size: 14px;
+    padding: 6px 0;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.sidebar-section li:hover {
+    color: #212ea0;
+}
+
+/* Dark overlay when sidebar is open */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+/* Navbar links clickable */
+.nav-link {
+    cursor: pointer;
+}
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .search-form input,
+  .search-form select,
+  .search-form button {
+    margin: 0;
+  }
+  
+  .search:focus {
+    outline: none;
+    border-color: #212ea0;
+  }
